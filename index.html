@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iberian Dream — Spain & Portugal Tour</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f5f2e8; --cream-dark: #e8e2d4; --cream-light: #faf8f3;
+      --cream-text: #8b7355; --cream-accent: #a68b5b; --cream-border: #d4c4a8;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Noto Sans Thai', sans-serif; background: var(--cream); color: var(--cream-text); overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--cream-accent); }
+
+    /* ── AIRPLANE ANIMATION ── */
+    .airplane-intro {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 9999;
+      background: var(--cream); display: flex; align-items: center; justify-content: center;
+      opacity: 1; transition: opacity 1s ease;
+    }
+    .airplane-intro.hide { opacity: 0; pointer-events: none; }
+    .airplane {
+      font-size: 4rem; animation: flyIn 2s ease-out forwards;
+      color: var(--cream-accent);
+    }
+    @keyframes flyIn {
+      0% { transform: translateX(-100vw) rotate(-15deg); }
+      70% { transform: translateX(20px) rotate(0deg); }
+      100% { transform: translateX(0) rotate(0deg); }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+      height: 72px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 3rem; mix-blend-mode: normal;
+      transition: background 0.4s, border-color 0.4s;
+    }
+    nav.solid { background: rgba(245,242,232,0.96); border-bottom: 1px solid var(--cream-border); backdrop-filter: blur(16px); }
+    .nav-logo {
+      font-family: 'Noto Sans Thai', sans-serif; font-size: 1.1rem; font-style: italic;
+      color: var(--cream-light); text-decoration: none; letter-spacing: 0.5px;
+      transition: color 0.3s;
+      animation: textGlow 2s ease-in-out infinite alternate;
+    }
+    @keyframes textGlow {
+      from { text-shadow: 0 0 5px rgba(166,139,91,0.3); }
+      to { text-shadow: 0 0 15px rgba(166,139,91,0.6); }
+    }
+    nav.solid .nav-logo { color: var(--cream-accent); }
+    .nav-center { display: flex; gap: 0.2rem; }
+    .nav-center a {
+      text-decoration: none; color: rgba(245,242,232,0.7); font-size: 0.78rem;
+      font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 0.5rem 1rem; border-radius: 2px;
+      transition: all 0.3s ease; position: relative; overflow: hidden;
+    }
+    .nav-center a::before {
+      content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(245,242,232,0.2), transparent);
+      transition: left 0.5s ease;
+    }
+    .nav-center a:hover::before { left: 100%; }
+    nav.solid .nav-center a { color: var(--cream-text); }
+    .nav-center a:hover, .nav-center a.active { 
+      color: var(--cream-light); background: var(--cream-accent);
+      transform: translateY(-2px); box-shadow: 0 4px 12px rgba(166,139,91,0.3);
+    }
+    nav.solid .nav-center a:hover, nav.solid .nav-center a.active { 
+      color: var(--cream-light); background: var(--cream-accent);
+      transform: translateY(-2px); box-shadow: 0 4px 12px rgba(166,139,91,0.3);
+    }
+    .nav-cta {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--cream-accent); background: var(--cream-light); border: none;
+      padding: 0.55rem 1.4rem; border-radius: 2px; cursor: pointer;
+      text-decoration: none; transition: all 0.3s ease;
+      position: relative; overflow: hidden;
+    }
+    .nav-cta::before {
+      content: ''; position: absolute; top: 50%; left: 50%;
+      width: 0; height: 0; background: var(--cream-accent);
+      border-radius: 50%; transition: all 0.4s ease;
+      transform: translate(-50%, -50%);
+    }
+    .nav-cta:hover::before { width: 300px; height: 300px; }
+    .nav-cta:hover { color: var(--cream-light); transform: translateY(-2px); }
+    nav.solid .nav-cta { background: var(--cream-accent); color: var(--cream-light); }
+    .nav-cta:hover { opacity: 0.8; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--cream-light); transition: all 0.3s; }
+    nav.solid .hamburger span { background: var(--cream-accent); }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .mobile-menu {
+      display: none; position: fixed; top: 72px; left: 0; right: 0; z-index: 299;
+      background: var(--cream-accent); flex-direction: column; padding: 1rem 2rem 2rem;
+    }
+    .mobile-menu.open { display: flex; animation: slideDown 0.3s ease; }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    .mobile-menu a { color: rgba(245,242,232,0.7); text-decoration: none; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; padding: 1rem 0; border-bottom: 1px solid rgba(245,242,232,0.08); transition: color 0.2s; }
+    .mobile-menu a:hover, .mobile-menu a.active { color: var(--cream-light); }
+
+    /* ── HERO ── */
+    #hero {
+      height: 100vh; min-height: 600px; position: relative;
+      display: flex; align-items: center; justify-content: center;
+      padding: 0 3rem; overflow: hidden;
+      background: var(--cream-accent);
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: url('https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      filter: sepia(100%) saturate(50%) hue-rotate(25deg) brightness(0.7);
+      transform: scale(1.05);
+      animation: heroZoom 12s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom { from { transform: scale(1.05); } to { transform: scale(1.12); } }
+    .hero-content { position: relative; z-index: 2; text-align: center; max-width: 900px; }
+    .hero-eyebrow {
+      font-size: 0.68rem; letter-spacing: 5px; text-transform: uppercase;
+      color: rgba(245,242,232,0.6); margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeUp 0.8s 0.3s forwards, textFloat 3s ease-in-out infinite;
+    }
+    @keyframes textFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .hero-title {
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-size: clamp(4rem, 8vw, 7.5rem);
+      line-height: 0.92; color: var(--cream-light); letter-spacing: -3px;
+      opacity: 0; animation: fadeUp 1s 0.5s forwards, titlePulse 4s ease-in-out infinite;
+    }
+    @keyframes titlePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+    .hero-title em { font-style: italic; color: rgba(245,242,232,0.7); }
+    .hero-line {
+      width: 60px; height: 1px; background: rgba(245,242,232,0.5);
+      margin: 2rem auto;
+      opacity: 0; animation: fadeUp 0.8s 0.8s forwards, lineGrow 2s ease-in-out infinite;
+    }
+    @keyframes lineGrow {
+      0%, 100% { width: 60px; }
+      50% { width: 80px; }
+    }
+    .hero-desc {
+      font-size: 0.88rem; color: rgba(245,242,232,0.7); line-height: 1.9;
+      margin-bottom: 2.5rem;
+      opacity: 0; animation: fadeUp 0.8s 1s forwards, textWave 3s ease-in-out infinite;
+    }
+    @keyframes textWave {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-2px); }
+      75% { transform: translateX(2px); }
+    }
+    .hero-badge {
+      display: inline-block; border: 1px solid rgba(245,242,232,0.4); 
+      padding: 1rem 2rem; margin-bottom: 3rem;
+      opacity: 0; animation: fadeUp 0.8s 1.1s forwards, badgeBounce 2s ease-in-out infinite;
+    }
+    @keyframes badgeBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    .hero-badge .d-label { font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(245,242,232,0.5); margin-bottom: 0.4rem; }
+    .hero-badge .d-val { 
+      font-family: 'Noto Sans Thai', sans-serif; font-size: 1.1rem; color: var(--cream-light);
+      font-variant-numeric: tabular-nums;
+    }
+    .hero-stats {
+      display: flex; justify-content: center; gap: 1px;
+      background: rgba(245,242,232,0.2); border: 1px solid rgba(245,242,232,0.2);
+      margin-bottom: 3rem;
+      opacity: 0; animation: fadeUp 0.8s 1.3s forwards;
+    }
+    .h-stat { 
+      background: rgba(166,139,91,0.8); padding: 1.2rem 1.5rem; text-align: center;
+      transition: transform 0.3s ease;
+    }
+    .h-stat:hover { transform: scale(1.05); }
+    .h-stat .n { 
+      font-family: 'Noto Sans Thai', sans-serif; font-size: 2rem; color: var(--cream-light); line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .h-stat .l { font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,242,232,0.5); margin-top: 0.3rem; }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 0.8rem;
+      background: var(--cream-light); color: var(--cream-accent);
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+      padding: 1rem 2rem; text-decoration: none; border: none; cursor: pointer;
+      transition: all 0.3s ease; position: relative; overflow: hidden;
+      opacity: 0; animation: fadeUp 0.8s 1.5s forwards;
+    }
+    .hero-cta::before {
+      content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(166,139,91,0.3), transparent);
+      transition: left 0.6s ease;
+    }
+    .hero-cta:hover::before { left: 100%; }
+    .hero-cta:hover { background: var(--cream-dark); transform: translateY(-3px); box-shadow: 0 6px 20px rgba(166,139,91,0.3); }
+    .hero-cta svg { transition: transform 0.3s; }
+    .hero-cta:hover svg { transform: translateX(4px); }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+      color: rgba(245,242,232,0.4); font-size: 0.58rem; letter-spacing: 3px; text-transform: uppercase;
+      opacity: 0; animation: fadeUp 0.8s 1.8s forwards, scrollFloat 2s ease-in-out infinite;
+    }
+    @keyframes scrollFloat {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-5px); }
+    }
+    .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, rgba(245,242,232,0.5), transparent); animation: scrollPulse 2s ease-in-out infinite; }
+    @keyframes scrollPulse { 0%,100%{opacity:0.3} 50%{opacity:0.8} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap { background: var(--cream-accent); padding: 1.2rem 0; overflow: hidden; border-top: 1px solid var(--cream-border); border-bottom: 1px solid var(--cream-border); }
+    .marquee-track { display: flex; gap: 3rem; animation: marquee 20s linear infinite; white-space: nowrap; }
+    .marquee-track span { font-size: 0.68rem; letter-spacing: 4px; text-transform: uppercase; color: rgba(245,242,232,0.4); flex-shrink: 0; }
+    .marquee-track span.dot { color: rgba(245,242,232,0.2); }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* ── DESTINATIONS ── */
+    #highlights { padding: 7rem 3rem; background: var(--cream); }
+    .sec-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 4rem; }
+    .sec-label { font-size: 0.68rem; letter-spacing: 4px; text-transform: uppercase; color: var(--cream-text); margin-bottom: 0.8rem; }
+    .sec-title { font-family: 'Noto Sans Thai', sans-serif; font-size: clamp(2rem,4vw,3.2rem); color: var(--cream-accent); line-height: 1.1; }
+    .sec-count { 
+      font-family: 'Noto Sans Thai', sans-serif; font-size: 5rem; color: var(--cream-border); line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .dest-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--cream-border); }
+    .dest-card {
+      position: relative; overflow: hidden; cursor: pointer;
+      aspect-ratio: 3/4; background: var(--cream-accent);
+      transition: transform 0.3s ease;
+    }
+    .dest-card:hover { transform: translateY(-5px); }
+    .dest-card img { 
+      width: 100%; height: 100%; object-fit: cover; display: block; 
+      filter: sepia(30%) saturate(80%) hue-rotate(25deg) brightness(0.8); 
+      transition: filter 0.6s, transform 0.6s cubic-bezier(0.22,1,0.36,1); 
+    }
+    .dest-card:hover img { filter: sepia(10%) saturate(120%) hue-rotate(25deg) brightness(0.7); transform: scale(1.06); }
+    .dest-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(166,139,91,0.85) 0%, transparent 55%); }
+    .dest-body { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem; }
+    .dest-num { font-size: 0.6rem; letter-spacing: 3px; color: rgba(245,242,232,0.6); margin-bottom: 0.4rem; }
+    .dest-name { font-family: 'Noto Sans Thai', sans-serif; font-size: 1.5rem; color: var(--cream-light); line-height: 1.1; margin-bottom: 0.5rem; }
+    .dest-tag { font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,242,232,0.6); }
+    .dest-arrow {
+      position: absolute; top: 1.2rem; right: 1.2rem;
+      width: 36px; height: 36px; border: 1px solid rgba(245,242,232,0.4);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(245,242,232,0.7); font-size: 1rem;
+      transform: rotate(45deg) scale(0); transition: all 0.3s ease;
+      opacity: 0;
+    }
+    .dest-card:hover .dest-arrow { transform: rotate(0deg) scale(1); opacity: 1; }
+    .dest-desc {
+      font-size: 0.8rem; color: rgba(245,242,232,0.8); line-height: 1.7;
+      max-height: 0; overflow: hidden; transition: max-height 0.4s ease, margin-top 0.3s;
+    }
+    .dest-card:hover .dest-desc { max-height: 60px; margin-top: 0.5rem; }
+
+    /* ── MODAL ── */
+    .modal-box {
+      background: var(--cream); width: 100%; max-width: 540px;
+      position: relative; overflow: hidden;
+      animation: modalIn 0.35s cubic-bezier(0.22,1,0.36,1);
+    }
+    @keyframes modalIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+    .modal-img { height: 260px; overflow: hidden; position: relative; }
+    .modal-img img { width: 100%; height: 100%; object-fit: cover; filter: sepia(20%) saturate(80%) hue-rotate(25deg); }
+    .modal-img-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(166,139,91,0.7) 0%, transparent 50%); }
+    .modal-img-tag { position: absolute; bottom: 1.2rem; left: 1.5rem; background: var(--cream-accent); color: var(--cream-light); font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; padding: 0.3rem 0.8rem; }
+    .modal-close { position: absolute; top: 1rem; right: 1rem; z-index: 2; background: var(--cream-accent); border: none; width: 36px; height: 36px; color: var(--cream-light); font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: opacity 0.2s; }
+    .modal-close:hover { opacity: 0.7; }
+    .modal-body { padding: 2rem 2.5rem 2.5rem; }
+    .modal-sub { font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase; color: var(--cream-text); margin-bottom: 0.5rem; }
+    .modal-title { font-family: 'Noto Sans Thai', sans-serif; font-size: 2rem; color: var(--cream-accent); margin-bottom: 1rem; }
+    .modal-desc { font-size: 0.88rem; color: var(--cream-text); line-height: 1.8; margin-bottom: 1.5rem; }
+    .modal-highlights { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 2rem; }
+    .modal-hl-item { font-size: 0.84rem; color: var(--cream-accent); padding: 0.6rem 0.8rem; background: var(--cream-light); border-left: 2px solid var(--cream-accent); }
+    .modal-btn { display: block; width: 100%; padding: 1rem; background: var(--cream-accent); color: var(--cream-light); text-align: center; text-decoration: none; font-size: 0.8rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; border: none; cursor: pointer; transition: opacity 0.2s; }
+    .modal-btn:hover { opacity: 0.8; }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .rd1{transition-delay:0.05s}.rd2{transition-delay:0.1s}.rd3{transition-delay:0.15s}.rd4{transition-delay:0.2s}.rd5{transition-delay:0.25s}.rd6{transition-delay:0.3s}
+
+    footer {
+      background: var(--cream-accent); color: rgba(245,242,232,0.5);
+      text-align: center; padding: 2rem; font-size: 0.75rem; letter-spacing: 1px;
+    }
+    footer span { color: rgba(245,242,232,0.8); }
+
+    @media(max-width:900px){
+      #hero{padding:0 2rem 4rem}
+      nav{padding:0 1.5rem}
+      .nav-center,.nav-cta{display:none}
+      .hamburger{display:flex}
+      #highlights{padding:5rem 1.5rem}
+      .dest-grid{grid-template-columns:repeat(2,1fr)}
+      .sec-header{flex-direction:column;align-items:flex-start;gap:0.5rem}
+    }
+    @media(max-width:540px){
+      .dest-grid{grid-template-columns:1fr}
+      .hero-stats{flex-wrap:wrap}
+    }
+  </style>
+</head>
+<body>
+
+<div class="airplane-intro" id="airplaneIntro">
+  <div class="airplane">✈️</div>
+</div>
+
+<nav id="mainNav">
+  <a class="nav-logo" href="index.html">Iberian Dream</a>
+  <div class="nav-center">
+    <a href="index.html" class="active">ไฮไลต์</a>
+    <a href="itinerary.html">โปรแกรม</a>
+    <a href="poster.html">โปสเตอร์</a>
+    <a href="about.html">เกี่ยวกับ</a>
+  </div>
+  <a href="itinerary.html" class="nav-cta">จองเลย</a>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" class="active" onclick="closeMobileMenu()">ไฮไลต์</a>
+  <a href="itinerary.html" onclick="closeMobileMenu()">โปรแกรม</a>
+  <a href="poster.html" onclick="closeMobileMenu()">โปสเตอร์</a>
+  <a href="about.html" onclick="closeMobileMenu()">เกี่ยวกับ</a>
+</div>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Soulscape Explorer · 2026</p>
+    <h1 class="hero-title">Iberian<br><em>Dream</em></h1>
+    <div class="hero-line"></div>
+    <p class="hero-desc">Spain & Portugal Exclusive Tour<br>2 ประเทศ · 6 เมือง · 12 วัน</p>
+    <div class="hero-badge">
+      <div class="d-label">Travel Dates</div>
+      <div class="d-val">7 – 18 พฤษภาคม 2026</div>
+    </div>
+    <div class="hero-stats">
+      <div class="h-stat"><div class="n">2</div><div class="l">ประเทศ</div></div>
+      <div class="h-stat"><div class="n">6</div><div class="l">เมือง</div></div>
+      <div class="h-stat"><div class="n">12</div><div class="l">วัน</div></div>
+      <div class="h-stat"><div class="n">9</div><div class="l">สมาชิก</div></div>
+    </div>
+    <a href="itinerary.html" class="hero-cta">
+      ดูโปรแกรมทัวร์
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div><span>scroll</span></div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Barcelona</span><span class="dot">•</span>
+    <span>Madrid</span><span class="dot">•</span>
+    <span>Toledo</span><span class="dot">•</span>
+    <span>Seville</span><span class="dot">•</span>
+    <span>Lisbon</span><span class="dot">•</span>
+    <span>Sintra</span><span class="dot">•</span>
+    <span>Barcelona</span><span class="dot">•</span>
+    <span>Madrid</span><span class="dot">•</span>
+    <span>Toledo</span><span class="dot">•</span>
+    <span>Seville</span><span class="dot">•</span>
+    <span>Lisbon</span><span class="dot">•</span>
+    <span>Sintra</span><span class="dot">•</span>
+  </div>
+</div>
+<section id="highlights">
+  <div class="sec-header">
+    <div>
+      <p class="sec-label">Destinations</p>
+      <h2 class="sec-title">ไฮไลต์ของทริป</h2>
+    </div>
+    <div class="sec-count">06</div>
+  </div>
+  <div class="dest-grid">
+    <div class="dest-card reveal rd1" onclick="openDestModal(0)">
+      <img src="https://images.unsplash.com/photo-1583422409516-2895a77efded?auto=format&fit=crop&w=600&q=80" alt="Barcelona" />
+      <div class="dest-overlay"></div>
+      <div class="dest-body">
+        <div class="dest-num">01</div>
+        <h3 class="dest-name">Barcelona</h3>
+        <div class="dest-tag">Spain</div>
+        <p class="dest-desc">ตื่นตากับมหาวิหาร Sagrada Família และสถาปัตยกรรมระดับโลกของเกาดี้</p>
+      </div>
+      <div class="dest-arrow">→</div>
+    </div>
+    <div class="dest-card reveal rd2" onclick="openDestModal(1)">
+      <img src="https://images.unsplash.com/photo-1543783207-ec64e4d95325?auto=format&fit=crop&w=600&q=80" alt="Madrid" />
+      <div class="dest-overlay"></div>
+      <div class="dest-body">
+        <div class="dest-num">02</div>
+        <h3 class="dest-name">Madrid</h3>
+        <div class="dest-tag">Spain</div>
+        <p class="dest-desc">นั่งรถไฟความเร็วสูงสู่มาดริด ชมพระราชวังหลวง และเสพงานศิลปะที่ Prado Museum</p>
+      </div>
+      <div class="dest-arrow">→</div>
+    </div>
+    <div class="dest-card reveal rd3" onclick="openDestModal(2)">
+      <img src="https://iberiandream.netlify.app/Toledo_(37737041515).jpg" alt="Toledo" />
+      <div class="dest-overlay"></div>
+      <div class="dest-body">
+        <div class="dest-num">03</div>
+        <h3 class="dest-name">Toledo</h3>
+        <div class="dest-tag">Spain</div>
+        <p class="dest-desc">เยือนเมืองมรดกโลกที่ผสมผสานวัฒนธรรม ชมสถาปัตยกรรมยุคกลางที่งดงาม</p>
+      </div>
+      <div class="dest-arrow">→</div>
+    </div>
+    <div class="dest-card reveal rd4" onclick="openDestModal(3)">
+      <img src="https://images.unsplash.com/photo-1558642084-fd07fae5282e?auto=format&fit=crop&w=600&q=80" alt="Seville" />
+      <div class="dest-overlay"></div>
+      <div class="dest-body">
+        <div class="dest-num">04</div>
+        <h3 class="dest-name">Seville</h3>
+        <div class="dest-tag">Spain</div>
+        <p class="dest-desc">สัมผัสอารยธรรมอันดาลูเซียที่ Plaza de España และชมการแสดงฟลามิงโก้ของแท้</p>
+      </div>
+      <div class="dest-arrow">→</div>
+    </div>
+    <div class="dest-card reveal rd5" onclick="openDestModal(4)">
+      <img src="https://iberiandream.netlify.app/title_world_pt_lisbon.jpg" alt="Lisbon" />
+      <div class="dest-overlay"></div>
+      <div class="dest-body">
+        <div class="dest-num">05</div>
+        <h3 class="dest-name">Lisbon</h3>
+        <div class="dest-tag">Portugal</div>
+        <p class="dest-desc">นั่งรถรางสายคลาสสิก ชมหอคอย Belém และชิมทาร์ตไข่ต้นตำรับโปรตุเกส</p>
+      </div>
+      <div class="dest-arrow">→</div>
+    </div>
+    <div class="dest-card reveal rd6" onclick="openDestModal(5)">
+      <img src="https://iberiandream.netlify.app/sintra_placeholder.jpg" alt="Sintra" />
+      <div class="dest-overlay"></div>
+      <div class="dest-body">
+        <div class="dest-num">06</div>
+        <h3 class="dest-name">Sintra & Cabo da Roca</h3>
+        <div class="dest-tag">Portugal</div>
+        <p class="dest-desc">เข้าชม Pena Palace สีสันสดใส และชมวิวสุดขอบทวีปยุโรปที่ Cabo da Roca</p>
+      </div>
+      <div class="dest-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATION MODAL -->
+<div id="destModal" style="display:none;opacity:0;transition:opacity 0.3s ease;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:1rem;">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeDestModal()">✕</button>
+    <div class="modal-img">
+      <img id="destModalImgEl" src="" alt="" />
+      <div class="modal-img-overlay"></div>
+      <div class="modal-img-tag" id="destModalTag"></div>
+    </div>
+    <div class="modal-body">
+      <p class="modal-sub" id="destModalSub"></p>
+      <h2 class="modal-title" id="destModalTitle"></h2>
+      <p class="modal-desc" id="destModalDesc"></p>
+      <div class="modal-highlights" id="destModalHighlights"></div>
+      <a href="itinerary.html" class="modal-btn">ดูโปรแกรมทัวร์</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  &copy; 2026 <span>Iberian Dream</span> Tour · Soulscape Explorer · All rights reserved.
+</footer>
+<script>
+// Airplane intro animation
+window.addEventListener('load', function() {
+  setTimeout(function() {
+    document.getElementById('airplaneIntro').classList.add('hide');
+    setTimeout(function() {
+      document.getElementById('airplaneIntro').style.display = 'none';
+    }, 1000);
+  }, 2500);
+});
+
+var nav = document.getElementById('mainNav');
+window.addEventListener('scroll', function() { 
+  nav.classList.toggle('solid', window.scrollY > 40); 
+});
+
+function toggleMenu() {
+  var m = document.getElementById('mobileMenu'), b = document.getElementById('hamburger');
+  m.classList.toggle('open'); b.classList.toggle('open');
+}
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+document.addEventListener('click', function(e) {
+  var m = document.getElementById('mobileMenu'), b = document.getElementById('hamburger');
+  if (!m.contains(e.target) && !b.contains(e.target)) { 
+    m.classList.remove('open'); b.classList.remove('open'); 
+  }
+});
+
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) { 
+    if (e.isIntersecting) { 
+      e.target.classList.add('visible'); 
+      observer.unobserve(e.target); 
+    } 
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
+
+var destinations = [
+  { title: 'Barcelona', tag: 'Spain', sub: 'วันที่ 2–3 ของทริป', img: 'https://images.unsplash.com/photo-1583422409516-2895a77efded?auto=format&fit=crop&w=800&q=80', desc: 'บาร์เซโลนา เมืองหลวงของแคว้นกาตาลุญญา ขึ้นชื่อเรื่องสถาปัตยกรรมสุดล้ำของ Antoni Gaudí', highlights: ['🕌 Sagrada Família — มหาวิหารที่ยังสร้างไม่เสร็จมากว่า 140 ปี', '🌿 Park Güell — สวนโมเสกสีสันสดใสบนเนินเขา', '🏛 Passeig de Gràcia — ถนนสายหรูพร้อม Casa Batlló & Casa Milà', '🏖 Barceloneta — ชายหาดริมทะเลเมดิเตอร์เรเนียน', '🏰 Gothic Quarter — ย่านเมืองเก่าอายุกว่า 2,000 ปี'] },
+  { title: 'Madrid', tag: 'Spain', sub: 'วันที่ 4–6 ของทริป', img: 'https://images.unsplash.com/photo-1543783207-ec64e4d95325?auto=format&fit=crop&w=800&q=80', desc: 'มาดริด เมืองหลวงของสเปน ศูนย์กลางศิลปะและวัฒนธรรมระดับโลก', highlights: ['🎨 Prado Museum — หนึ่งในพิพิธภัณฑ์ศิลปะที่ดีที่สุดในโลก', '👑 Royal Palace of Madrid — พระราชวังหลวงที่ใหญ่ที่สุดในยุโรปตะวันตก', '🌳 Retiro Park — สวนสาธารณะขนาดใหญ่ใจกลางเมือง', '🛍 Gran Vía — ถนนช้อปปิ้งสายหลักของมาดริด', '⭕ Puerta del Sol — จุดศูนย์กลางของสเปน'] },
+  { title: 'Toledo', tag: 'Spain', sub: 'วันที่ 6 — Day Trip', img: 'https://iberiandream.netlify.app/Toledo_(37737041515).jpg', desc: 'โตเลโด เมืองมรดกโลก UNESCO ที่ตั้งอยู่บนเนินเขาริมแม่น้ำ Tagus', highlights: ['⛪ Toledo Cathedral — มหาวิหารโกธิกอันยิ่งใหญ่', '🏰 Alcázar of Toledo — ป้อมปราการบนยอดเขา', '🕌 Mosque of Cristo de la Luz — มัสยิดเก่าแก่ยุคมัวร์', '🗡 ดาบโตเลโด — งานฝีมือโลหะชื่อดังระดับโลก', '🌅 วิวพาโนรามา — ชมเมืองจากจุดชมวิว Mirador del Valle'] },
+  { title: 'Seville', tag: 'Spain', sub: 'วันที่ 7–8 ของทริป', img: 'https://images.unsplash.com/photo-1558642084-fd07fae5282e?auto=format&fit=crop&w=800&q=80', desc: 'เซบียา เมืองหลวงของแคว้นอันดาลูเซีย เต็มไปด้วยกลิ่นอายของวัฒนธรรมมัวร์และฟลามิงโก้', highlights: ['🕌 Real Alcázar — พระราชวังสไตล์ Mudéjar มรดกโลก UNESCO', '⛪ Seville Cathedral — มหาวิหารโกธิกที่ใหญ่ที่สุดในโลก', '🌸 Plaza de España — จัตุรัสสถาปัตยกรรมอันตระการตา', '💃 Flamenco Show — การแสดงฟลามิงโก้ของแท้แห่ง Andalusia', '🏘 Santa Cruz — ย่านเมืองเก่าตรอกซอกซอยสุดโรแมนติก'] },
+  { title: 'Lisbon', tag: 'Portugal', sub: 'วันที่ 9–11 ของทริป', img: 'https://iberiandream.netlify.app/title_world_pt_lisbon.jpg', desc: 'ลิสบอน เมืองหลวงของโปรตุเกส เมืองแห่งเนินเขา รถราง และบรรยากาศย้อนยุค', highlights: ['🗼 Belém Tower — หอคอยสัญลักษณ์ยุคสำรวจโลก', '⛪ Jerónimos Monastery — อารามสไตล์ Manueline มรดกโลก', '🚃 Tram 28 — รถรางสายประวัติศาสตร์ผ่านย่าน Alfama', '🏰 São Jorge Castle — ปราสาทบนยอดเขาวิวเมืองสวยงาม', '🥧 Pastéis de Belém — ทาร์ตไข่ต้นตำรับโปรตุเกส'] },
+  { title: 'Sintra & Cabo da Roca', tag: 'Portugal', sub: 'วันที่ 11 — Day Trip', img: 'https://iberiandream.netlify.app/sintra_placeholder.jpg', desc: 'ซินตรา เมืองเทพนิยายที่ซ่อนตัวอยู่ในป่าบนเนินเขา เต็มไปด้วยพระราชวังสีสันสดใส', highlights: ['🏯 Pena Palace — พระราชวังสีสันสดใสสไตล์โรแมนติก', '🌿 Quinta da Regaleira — คฤหาสน์ลึกลับพร้อมบ่อน้ำเวียน', '🏰 Sintra National Palace — พระราชวังกลางเมืองอายุกว่า 600 ปี', '🌊 Cabo da Roca — แหลมตะวันตกสุดของยุโรป', '🌅 วิวมหาสมุทรแอตแลนติก — พระอาทิตย์ตกที่ขอบโลก'] }
+];
+
+function openDestModal(i) {
+  var d = destinations[i];
+  document.getElementById('destModalImgEl').src = d.img;
+  document.getElementById('destModalImgEl').alt = d.title;
+  document.getElementById('destModalTag').textContent = d.tag;
+  document.getElementById('destModalTitle').textContent = d.title;
+  document.getElementById('destModalSub').textContent = d.sub;
+  document.getElementById('destModalDesc').textContent = d.desc;
+  var hl = document.getElementById('destModalHighlights');
+  hl.innerHTML = '';
+  d.highlights.forEach(function(h) {
+    var row = document.createElement('div');
+    row.className = 'modal-hl-item';
+    row.textContent = h;
+    hl.appendChild(row);
+  });
+  var m = document.getElementById('destModal');
+  m.style.display = 'flex';
+  requestAnimationFrame(function() { m.style.opacity = '1'; });
+  document.body.style.overflow = 'hidden';
+}
+function closeDestModal() {
+  var m = document.getElementById('destModal');
+  m.style.opacity = '0';
+  setTimeout(function() { m.style.display = 'none'; }, 300);
+  document.body.style.overflow = '';
+}
+document.getElementById('destModal').addEventListener('click', function(e) { 
+  if (e.target === this) closeDestModal(); 
+});
+</script>
+</body>
+</html>

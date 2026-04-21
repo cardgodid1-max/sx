@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เกี่ยวกับเรา — Iberian Dream</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f5f2e8; --cream-dark: #e8e2d4; --cream-light: #faf8f3;
+      --cream-text: #8b7355; --cream-accent: #a68b5b; --cream-border: #d4c4a8;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Noto Sans Thai', sans-serif; background: var(--cream); color: var(--cream-text); overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--cream-accent); }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+      height: 72px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 3rem; background: rgba(245,242,232,0.96); 
+      border-bottom: 1px solid var(--cream-border); backdrop-filter: blur(16px);
+    }
+    .nav-logo {
+      font-family: 'Noto Sans Thai', sans-serif; font-size: 1.1rem; font-style: italic;
+      color: var(--cream-accent); text-decoration: none; letter-spacing: 0.5px;
+    }
+    .nav-center { display: flex; gap: 0.2rem; }
+    .nav-center a {
+      text-decoration: none; color: var(--cream-text); font-size: 0.78rem;
+      font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 0.5rem 1rem; border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    .nav-center a:hover, .nav-center a.active { color: var(--cream-light); background: var(--cream-accent); }
+    .nav-cta {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--cream-light); background: var(--cream-accent); border: none;
+      padding: 0.55rem 1.4rem; border-radius: 2px; cursor: pointer;
+      text-decoration: none; transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.8; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--cream-accent); transition: all 0.3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .mobile-menu {
+      display: none; position: fixed; top: 72px; left: 0; right: 0; z-index: 299;
+      background: var(--cream-accent); flex-direction: column; padding: 1rem 2rem 2rem;
+    }
+    .mobile-menu.open { display: flex; animation: slideDown 0.3s ease; }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    .mobile-menu a { color: rgba(245,242,232,0.7); text-decoration: none; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; padding: 1rem 0; border-bottom: 1px solid rgba(245,242,232,0.08); transition: color 0.2s; }
+    .mobile-menu a:hover, .mobile-menu a.active { color: var(--cream-light); }
+
+    /* ── HERO ── */
+    .page-hero {
+      margin-top: 72px; padding: 5rem 3rem;
+      background: var(--cream-accent); color: var(--cream-light); text-align: center;
+    }
+    .hero-eyebrow {
+      font-size: 0.68rem; letter-spacing: 4px; text-transform: uppercase;
+      color: rgba(245,242,232,0.6); margin-bottom: 1rem;
+    }
+    .hero-title {
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1.1; margin-bottom: 1rem;
+    }
+    .hero-desc {
+      font-size: 0.9rem; color: rgba(245,242,232,0.8);
+      max-width: 500px; margin: 0 auto;
+    }
+
+    /* ── ABOUT ── */
+    #about { padding: 6rem 3rem; background: var(--cream); }
+    .about-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+    .trip-card {
+      max-width: 700px; margin: 0 auto 4rem;
+      background: var(--cream-accent); color: var(--cream-light);
+      padding: 3rem 2.5rem; text-align: center;
+    }
+    .trip-card h2 {
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-size: 1.8rem; margin-bottom: 0.5rem;
+    }
+    .trip-card p {
+      color: rgba(245,242,232,0.8); font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
+    .trip-stats {
+      display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;
+    }
+    .trip-stat { text-align: center; }
+    .trip-stat .num {
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-size: 2rem; font-weight: 700; line-height: 1;
+    }
+    .trip-stat .lbl {
+      font-size: 0.75rem; color: rgba(245,242,232,0.7);
+      letter-spacing: 1px; text-transform: uppercase; margin-top: 0.2rem;
+    }
+
+    .members-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--cream-border);
+    }
+    .member-card {
+      background: var(--cream); padding: 1.8rem 1.2rem;
+      text-align: center; transition: background 0.2s;
+      cursor: default; display: flex; flex-direction: column;
+      align-items: center; gap: 0.6rem;
+    }
+    .member-card:hover { background: var(--cream-light); }
+    .member-name {
+      font-size: 1rem; font-weight: 600; color: var(--cream-accent);
+      line-height: 1.3; margin-bottom: 0.2rem;
+    }
+    .member-num {
+      font-size: 0.75rem; color: var(--cream-text); font-weight: 500;
+      letter-spacing: 0.5px; text-transform: uppercase;
+    }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .rd1{transition-delay:0.05s}.rd2{transition-delay:0.1s}.rd3{transition-delay:0.15s}.rd4{transition-delay:0.2s}.rd5{transition-delay:0.25s}.rd6{transition-delay:0.3s}.rd7{transition-delay:0.35s}.rd8{transition-delay:0.4s}.rd9{transition-delay:0.45s}
+
+    footer {
+      background: var(--cream-accent); color: rgba(245,242,232,0.5);
+      text-align: center; padding: 2rem; font-size: 0.75rem; letter-spacing: 1px;
+    }
+    footer span { color: rgba(245,242,232,0.8); }
+
+    @media(max-width:900px){
+      nav{padding:0 1.5rem}
+      .nav-center,.nav-cta{display:none}
+      .hamburger{display:flex}
+      #about{padding:4rem 1.5rem}
+      .members-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:540px){
+      .members-grid{grid-template-columns:repeat(2,1fr)}
+      .member-card{padding:1.5rem 1rem}
+      .trip-stats{gap:1.5rem}
+      .member-name{font-size:0.9rem}
+    }
+  </style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <a class="nav-logo" href="index.html">Iberian Dream</a>
+  <div class="nav-center">
+    <a href="index.html">ไฮไลต์</a>
+    <a href="itinerary.html">โปรแกรม</a>
+    <a href="poster.html">โปสเตอร์</a>
+    <a href="about.html" class="active">เกี่ยวกับ</a>
+  </div>
+  <a href="itinerary.html" class="nav-cta">จองเลย</a>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="closeMobileMenu()">ไฮไลต์</a>
+  <a href="itinerary.html" onclick="closeMobileMenu()">โปรแกรม</a>
+  <a href="poster.html" onclick="closeMobileMenu()">โปสเตอร์</a>
+  <a href="about.html" class="active" onclick="closeMobileMenu()">เกี่ยวกับ</a>
+</div>
+
+<div class="page-hero">
+  <p class="hero-eyebrow">The Team</p>
+  <h1 class="hero-title">เกี่ยวกับเรา</h1>
+  <p class="hero-desc">Soulscape Explorer — กลุ่มนักเดินทางที่หลงใหลในศิลปะ ประวัติศาสตร์ และวัฒนธรรม</p>
+</div>
+
+<section id="about">
+  <div class="about-inner">
+    <div class="trip-card reveal">
+      <h2>Soulscape Explorer</h2>
+      <p>ทริป Iberian Dream 2026 · Spain & Portugal · 12 วัน</p>
+      <div class="trip-stats">
+        <div class="trip-stat"><div class="num">9</div><div class="lbl">สมาชิก</div></div>
+        <div class="trip-stat"><div class="num">12</div><div class="lbl">วัน</div></div>
+        <div class="trip-stat"><div class="num">6</div><div class="lbl">เมือง</div></div>
+        <div class="trip-stat"><div class="num">2</div><div class="lbl">ประเทศ</div></div>
+      </div>
+    </div>
+
+    <div class="members-grid">
+      <div class="member-card reveal rd1">
+        <div class="member-name">กมลชนก เพชรพรหม</div>
+        <div class="member-num">เลขที่ 15</div>
+      </div>
+      <div class="member-card reveal rd2">
+        <div class="member-name">ณัฏฐพิชชา จันทร์คงช่วย</div>
+        <div class="member-num">เลขที่ 18</div>
+      </div>
+      <div class="member-card reveal rd3">
+        <div class="member-name">กฤตณัฐ แก้วมณี</div>
+        <div class="member-num">เลขที่ 21</div>
+      </div>
+      <div class="member-card reveal rd4">
+        <div class="member-name">แพรวา อินทร์ชู</div>
+        <div class="member-num">เลขที่ 23</div>
+      </div>
+      <div class="member-card reveal rd5">
+        <div class="member-name">ดวงมณี มะลิกา</div>
+        <div class="member-num">เลขที่ 26</div>
+      </div>
+      <div class="member-card reveal rd6">
+        <div class="member-name">ณัฐนนท์ เขื่อนคำ</div>
+        <div class="member-num">เลขที่ 34</div>
+      </div>
+      <div class="member-card reveal rd7">
+        <div class="member-name">เอมิกา เขนยงาม</div>
+        <div class="member-num">เลขที่ 42</div>
+      </div>
+      <div class="member-card reveal rd8">
+        <div class="member-name">มงคลทิพย์ วิเศษ</div>
+        <div class="member-num">เลขที่ 53</div>
+      </div>
+      <div class="member-card reveal rd9">
+        <div class="member-name">มานิดา พันธ์ดี</div>
+        <div class="member-num">เลขที่ 97</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 <span>Iberian Dream</span> Tour · Soulscape Explorer · All rights reserved.</footer>
+
+<script>
+var nav = document.getElementById('mainNav');
+window.addEventListener('scroll', function() { 
+  nav.classList.toggle('scrolled', window.scrollY > 40); 
+});
+
+function toggleMenu() {
+  var m = document.getElementById('mobileMenu'), b = document.getElementById('hamburger');
+  m.classList.toggle('open'); b.classList.toggle('open');
+}
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+document.addEventListener('click', function(e) {
+  var m = document.getElementById('mobileMenu'), b = document.getElementById('hamburger');
+  if (!m.contains(e.target) && !b.contains(e.target)) { 
+    m.classList.remove('open'); b.classList.remove('open'); 
+  }
+});
+
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) { 
+    if (e.isIntersecting) { 
+      e.target.classList.add('visible'); 
+      observer.unobserve(e.target); 
+    } 
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
+</script>
+</body>
+</html>
